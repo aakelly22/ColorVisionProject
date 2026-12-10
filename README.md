@@ -2,7 +2,7 @@
 
 ## Description
 
-**version 2.0**
+**version 3.0**
 
 This program checks how distinguishable two colors are from each other. You choose the color blindness type as well as the colors.
 At the end the results will be output to results.txt.
