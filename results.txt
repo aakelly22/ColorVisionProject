@@ -1,8 +1,8 @@
-Type: Deuteranopia
-Colors: 42 190 87		0 98 212		
-Score: 212
-
 Type: Protanopia
-Colors: 200 10 50		20 89 11		
-Score: 109
+Colors: 0 9 7		100 75 202		
+Score: 148
+
+Type: All
+Colors: 10 20 30		90 99 92		
+Score: Deuteranopia: 79		Tritanopia: 84		Protanopia: 79		
 

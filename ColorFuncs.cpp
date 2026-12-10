@@ -1,8 +1,39 @@
 #include<iostream>
+#include<vector>
 #include<string>
 #include<cmath>
 #include<iterator> //Array size
 #include "ColorFuncs.h"
+
+
+Result::Result(int p_type, int p_score, Color (&p_colors)[2])
+{
+  SetType(GetBlindnessType(p_type));
+  SetScore(p_score);
+  if (std::size(p_colors) > 0) //null check
+  {
+    for (int i = 0; i < std::size(p_colors); i++) //Put each color into results
+    {
+      SetColor(p_colors[i], i);
+    }
+  }
+}
+
+Result::Result(int p_type, int p_score, int d_score, int t_score, Color (&p_colors)[2])
+{
+  SetType(GetBlindnessType(p_type));
+  SetScore(p_score);
+  SetScore(d_score);
+  SetScore(t_score);
+  if (std::size(p_colors) > 0) //null check
+  {
+    for (int i = 0; i < std::size(p_colors); i++) //Put each color into results
+    {
+      SetColor(p_colors[i], i);
+    }
+  }
+}
+
 
 
 
@@ -66,7 +97,7 @@ void GetColors(Color colors[2])
 
 
 ///Return the string of the color blindness type based on user inputted number
-std::string GetType(int x)
+std::string GetBlindnessType(int x)
 {
   std::string type;
   if (x >= 1 && x <= 4) //Make sure valid parameter (1-4) is user entered type
@@ -111,24 +142,6 @@ void ScoreResults(int score)
   }
 }
 
-
-///Return a result with the data filled in
-// Result GetResult(int type, int score, Color colors[2])
-// {
-//   Result result;
-
-//   result.type = GetType(type);
-//   result.score = score;
-//   if (std::size(colors) > 0) //null check
-//   {
-//     for (int i = 0; i < std::size(colors); i++) //Put each color into results
-//     {
-//       result.colors[i] = colors[i];
-//     }
-//   }
-
-//   return result;
-// }
 
 
 ///Squares a number

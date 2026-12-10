@@ -52,21 +52,9 @@ int main()
               //Calculate
               GetColors(colors);
               int score = DeuteranopiaComparison(colors);
-              
-              //Tried function but there is some glitch
-              // results.push_back(GetResult(type, score, colors));
-              //Store result
-              Result result;
 
-              result.type = GetType(type);
-              result.score.push_back(score);
-              if (std::size(colors) > 0) //null check
-              {
-                for (int i = 0; i < std::size(colors); i++) //Put each color into results
-                {
-                  result.colors[i] = colors[i];
-                }
-              }
+              //store result
+              Result result(type, score, colors);
               results.push_back(result);
 
 
@@ -85,18 +73,10 @@ int main()
               int score = TritanopiaComparison(colors);
 
               //Store result
-              Result result;
-
-              result.type = GetType(type);
-              result.score.push_back(score);
-              if (std::size(colors) > 0) //null check
-              {
-                for (int i = 0; i < std::size(colors); i++) //Put each color into results
-                {
-                  result.colors[i] = colors[i];
-                }
-              }
+              Result result(type, score, colors);
               results.push_back(result);
+
+
 
               //Output
               ScoreResults(score);
@@ -113,18 +93,9 @@ int main()
               int score = ProtanopiaComparison(colors);
               
               //Store result
-              Result result;
-
-              result.type = GetType(type);
-              result.score.push_back(score);
-              if (std::size(colors) > 0) //null check
-              {
-                for (int i = 0; i < std::size(colors); i++) //Put each color into results
-                {
-                  result.colors[i] = colors[i];
-                }
-              }
+              Result result(type, score, colors);
               results.push_back(result);
+
 
               //Output
               ScoreResults(score);
@@ -143,22 +114,7 @@ int main()
               int pScore = ProtanopiaComparison(colors);
               
               //Store Result
-              Result result;
-
-              result.type = GetType(type);
-
-              result.score.push_back(dScore);
-              result.score.push_back(tScore);
-              result.score.push_back(pScore);
-
-              if (std::size(colors) > 0) //null check
-              {
-                for (int i = 0; i < std::size(colors); i++) //Put each color into results
-                {
-                  result.colors[i] = colors[i];
-                }
-              }
-
+              Result result(type, dScore, tScore, pScore, colors);
               results.push_back(result);
 
               //Output
@@ -175,13 +131,7 @@ int main()
               std::cout << "Invalid Input. Type 1-4 to get started\n\n\n"; 
               break;
           }
-      }//SWITCH END
-
-      // if (oFS.is_open() && resultT >= 0) //Add to results file
-      // {
-      //   oFS << resultT << "\n";
-      //   resultT = -1;
-      // }
+      }
     } while (playing == true);
     
 
@@ -194,7 +144,7 @@ int main()
         for (Result result: results) //Put each result in file
         {
           //type
-          oFS << "Type: " << result.type << '\n';
+          oFS << "Type: " << result.GetType() << '\n';
 
           //colors
           if (std::size(colors) > 0) //null check
@@ -202,16 +152,16 @@ int main()
             oFS << "Colors: ";
             for (int i = 0; i < std::size(colors); i++)
             {
-              oFS << result.colors[i].r << ' ' << result.colors[i].g << ' ' << result.colors[i].b << "\t\t";
+              oFS << result.GetColor(i).r << ' ' << result.GetColor(i).g << ' ' << result.GetColor(i).b << "\t\t";
             }
             oFS << '\n';
           }
 
           //Score
-          if (result.score.size() > 0) //Check if null
+          if (result.GetScores().size() > 0) //Check if null
           {
             bool multiple;
-            if (result.score.size() > 1)//multiple scores
+            if (result.GetScores().size() > 1)//multiple scores
             {
               multiple = true;
             }
@@ -222,13 +172,13 @@ int main()
             oFS << "Score: ";
             if (multiple)
             {
-              for (int i = 0; i < result.score.size(); i++)
+              for (int i = 0; i < result.GetScores().size(); i++)
               {
-                oFS << GetType(i+1) << ": " << result.score[i] << "\t\t"; //Get type will turn the number into a blindness type
+                oFS << GetBlindnessType(i+1) << ": " << result.GetScores()[i] << "\t\t"; //Get type will turn the number into a blindness type
               }
             }
             else{
-              oFS << result.score[0];
+              oFS << result.GetScores()[0];
             }
             oFS << "\n\n";
           }
